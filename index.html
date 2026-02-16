@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Boutique en ligne de tenues traditionnelles africaines pour hommes, femmes et enfants. Livraison dans tout le Sénégal.">
+    <meta name="keywords" content="tenues traditionnelles, vêtements africains, boubou, caftan, dashiki, mode africaine, Sénégal">
+    <title>Aynoumadi Boutique - Tenues Traditionnelles Africaines</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <!-- Bouton pour activer le mode admin -->
+    <button class="admin-toggle" id="adminToggle" onclick="toggleAdminMode()">
+        🔒 Mode Admin
+    </button>
+    
+    <!-- Badge mode admin actif -->
+    <div class="admin-badge" id="adminBadge">
+        ✏️ Mode Édition Actif
+    </div>
+    
+    <!-- Modal de connexion admin -->
+    <div class="admin-login-modal" id="adminLoginModal">
+        <div class="admin-login-box">
+            <h2 class="admin-login-title">🔐 Connexion Admin</h2>
+            <p class="admin-login-subtitle">Entrez le mot de passe pour modifier les images</p>
+            <input 
+                type="password" 
+                class="admin-password-input" 
+                id="adminPassword" 
+                placeholder="Mot de passe"
+                onkeypress="if(event.key==='Enter') loginAdmin()"
+            >
+            <button class="admin-login-btn" onclick="loginAdmin()">Se connecter</button>
+            <button class="admin-cancel-btn" onclick="closeAdminLogin()">Annuler</button>
+        </div>
+    </div>
+
+     <header>
+        <div class="header-content">
+            <a href="index.html"><img src="images/logo (5).png" width="150"  alt=""></a>
+            <nav>
+                <a href="#accueil" onclick="showHome()">Accueil</a>
+                <button class="cart-button" onclick="toggleCart()">
+                    🛒 Panier <span class="cart-count" id="cartCount">0</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Tenues Traditionnelles Africaines</h1>
+            <p>Découvrez notre collection exclusive</p>
+        </div>
+    </section>
+
+    <section class="categories" id="homeSection">
+        <div class="category-grid">
+            <div class="category-card" onclick="showCategory('hommes')">
+                <div class="category-image category-hommes">
+                    <h2 class="category-title">Hommes</h2>
+                </div>
+                <div class="category-info">
+                    <p>Boubous, Caftans, Dashikis</p>
+                    <button class="category-button">Découvrir</button>
+                </div>
+            </div>
+            <div class="category-card" onclick="showCategory('femmes')">
+                <div class="category-image category-femmes">
+                    <h2 class="category-title">Femmes</h2>
+                </div>
+                <div class="category-info">
+                    <p>Robes, Ensembles, Bazin</p>
+                    <button class="category-button">Découvrir</button>
+                </div>
+            </div>
+            <div class="category-card" onclick="showCategory('enfants')">
+                <div class="category-image category-enfants">
+                    <h2 class="category-title">Enfants 2-16 ans</h2>
+                </div>
+                <div class="category-info">
+                    <p>Tenues adorables</p>
+                    <button class="category-button">Découvrir</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-section" id="hommesSection">
+        <button class="back-button" onclick="showHome()">← Retour</button>
+        <div class="section-header"><h2 class="section-title">Collection Hommes</h2></div>
+        <div class="products-grid" id="hommesGrid"></div>
+    </section>
+
+    <section class="products-section" id="femmesSection">
+        <button class="back-button" onclick="showHome()">← Retour</button>
+        <div class="section-header"><h2 class="section-title">Collection Femmes</h2></div>
+        <div class="products-grid" id="femmesGrid"></div>
+    </section>
+
+    <section class="products-section" id="enfantsSection">
+        <button class="back-button" onclick="showHome()">← Retour</button>
+        <div class="section-header"><h2 class="section-title">Collection Enfants</h2></div>
+        <div class="products-grid" id="enfantsGrid"></div>
+    </section>
+
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h2>Mon Panier</h2>
+                <button class="close-cart" onclick="toggleCart()">×</button>
+            </div>
+            <div class="cart-items" id="cartItems"></div>
+            <div class="cart-total">
+                <div class="total-amount">
+                    <span>Total:</span><span id="totalAmount">0 FCFA</span>
+                </div>
+                <button class="checkout-button" onclick="showCheckout()">Valider</button>
+            </div>
+            <div class="checkout-form" id="checkoutForm">
+                <h3 style="margin-bottom:1.5rem">📍 Livraison</h3>
+                <div class="form-group">
+                    <label>Nom *</label>
+                    <input type="text" id="customerName" required>
+                </div>
+                <div class="form-group">
+                    <label>Téléphone *</label>
+                    <input type="tel" id="customerPhone" required>
+                </div>
+                <div class="form-group">
+                    <label>Adresse *</label>
+                    <textarea id="customerAddress" required rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Région *</label>
+                    <select id="customerLocation" required>
+                        <option value="">Sélectionnez</option>
+                        <option value="Dakar">Dakar</option>
+                        <option value="Thiès">Thiès</option>
+                        <option value="Saint-Louis">Saint-Louis</option>
+                        <option value="Kaolack">Kaolack</option>
+                        <option value="Ziguinchor">Ziguinchor</option>
+                        <option value="Diourbel">Diourbel</option>
+                        <option value="Fatick">Fatick</option>
+                        <option value="Kaffrine">Kaffrine</option>
+                        <option value="Matam">Matam</option>
+                        <option value="Sédhiou">Sédhiou</option>
+                        <option value="Tambacounda">Tambacounda</option>
+                        <option value="Kédougou">Kédougou</option>
+                        <option value="Kolda">Kolda</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="customerNotes" rows="2"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button class="cancel-checkout" onclick="cancelCheckout()">Annuler</button>
+                    <button class="submit-order" onclick="submitOrder()">Confirmer</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+    <!-- MODAL MODIFICATION D'IMAGES -->
+    <div class="image-editor-modal" id="imgEditorModal">
+        <div class="editor-content">
+            <div class="editor-header">
+                <div>
+                    <h2 class="editor-title" id="editTitle">Modifier l'image</h2>
+                    <p class="editor-subtitle" id="editSubtitle"></p>
+                </div>
+                <button class="close-editor-btn" onclick="closeImgEditor()">×</button>
+            </div>
+            
+            <img src="" alt="Image actuelle" class="current-img-display" id="currentImg">
+            
+            <div class="upload-zone" id="uploadZone" onclick="document.getElementById('imgFileInput').click()">
+                <div class="upload-icon">📸</div>
+                <div class="upload-title">Cliquez pour choisir une image</div>
+                <div class="upload-hint">ou glissez-déposez</div>
+            </div>
+            
+            <input type="file" id="imgFileInput" class="file-input-hidden" accept="image/*">
+            
+            <div class="preview-zone" id="previewZone">
+                <div class="preview-label">✨ Aperçu</div>
+                <img src="" alt="Nouvelle image" class="preview-img" id="previewImg">
+            </div>
+            
+            <div class="editor-btns">
+                <button class="editor-btn btn-cancel" onclick="closeImgEditor()">Annuler</button>
+                <button class="editor-btn btn-save" id="saveBtnImg" onclick="saveImgChange()" disabled>
+                    💾 Enregistrer
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="success-toast" id="successToast">
+        ✓ Image mise à jour !
+    </div>
+    <!-- wave payement -->
+<section id="paiement-wave" style="text-align: center; padding: 40px 20px; background: #f0f9ff; border-radius: 15px; margin: 20px auto; max-width: 1200px;">
+    <h2 style="color: #1c93e4; margin-bottom: 15px;">Payer avec Wave</h2>
+    <p>Vous pouvez régler votre commande directement via Wave au numéro suivant :</p>
+    
+    <div style="background: white; display: inline-block; padding: 20px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+        <h3 style="margin: 0; color: #333;">+221 78 507 52 47</h3>
+        <p style="font-size: 0.9rem; color: #666;">Nom : Aynoumadi Boutique</p>
+    </div>
+
+    <div style="margin-top: 20px;">
+        <a href="https://wa.me/221704003774?text=Bonjour,%20je%20souhaite%20payer%20ma%20commande%20par%20Wave" 
+           style="background-color: #1c93e4; color: white; padding: 12px 25px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-flex; align-items: center; gap: 10px;">
+           📱 Envoyer la preuve sur WhatsApp
+        </a>
+    </div>
+</section>
+    <footer>
+    <div class="footer-content" style="text-align: center; padding: 2rem; background: #f9f9f9; border-top: 1px solid #eee;">
+        <h3 style="font-family: 'Playfair Display', serif; margin-bottom: 1rem;">AYNOUMADI BOUTIQUE</h3>
+        
+        <div style="margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 10px; align-items: center;">
+            <p style="margin: 0;">
+                📧 <a href="mailto:aynoumadiboutique@gmail.com" style="color: #333; text-decoration: none;">aynoumadiboutique@gmail.com</a>
+            </p>
+            
+            <a href="https://wa.me/221785075247" target="_blank" style="display: inline-flex; align-items: center; background-color: #25D366; color: white; padding: 10px 20px; border-radius: 50px; text-decoration: none; font-weight: 600; transition: transform 0.3s;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" width="20" height="20" style="margin-right: 10px;">
+                Contactez-nous sur WhatsApp
+            </a>
+        </div>
+        
+        <p style="font-size: 0.9rem; color: #777;">© 2026 Aynoumadi Boutique - Tous droits réservés.</p>
+    </div>
+</footer>
+
+    <script src="script.js"></script>
+    
+    </body>
+</html>
